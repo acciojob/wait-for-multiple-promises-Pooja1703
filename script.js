@@ -1,3 +1,4 @@
+
 let output = document.getElementById("output");
 
 output.innerHTML = `<tr><td colspan="2">Loading...</td></tr>`;
@@ -12,11 +13,10 @@ function promise1() {
   });
 }
 
-let startTime = Date.now();
-
 Promise.all([promise1(), promise1(), promise1()])
   .then((result) => {
-    let totalTime = (Date.now() - startTime) / 1000;
+
+    let totalTime = Math.max(...result);
 
     output.innerHTML = "";
 
@@ -36,3 +36,4 @@ Promise.all([promise1(), promise1(), promise1()])
       </tr>
     `;
   });
+
